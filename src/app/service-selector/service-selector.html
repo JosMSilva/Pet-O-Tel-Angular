@@ -1,0 +1,18 @@
+<div class="service-selector">
+  <div
+    class="serviceContainer"
+    *ngFor="let s of services"
+    (click)="handleClick(s.id)"
+  >
+    <div
+      class="service-box"
+      [ngClass]="{ 'selected': selected.includes(s.id) }"
+    >
+      <img [src]="'assets/Images/' + s.icon" [alt]="s.label" />
+      <div class="checkmark" *ngIf="selected.includes(s.id)">
+        <i class="fa fa-check"></i>
+      </div>
+    </div>
+    <div class="label">{{ s.label }}</div>
+  </div>
+</div>

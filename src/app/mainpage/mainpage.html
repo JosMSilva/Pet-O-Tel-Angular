@@ -1,0 +1,133 @@
+<div class="app">
+  <div class="mainSection" id="home">
+    <header class="header">
+      <!-- /*************************************** Logo And Nav ***************************************/ -->
+      <a href="#home" class="logo">Pet-O-Tel<span>.com</span></a>
+      <nav>
+        <a href="#our-services">Our Services</a>
+        <a href="#become-provider">Become a Provider</a>
+        <a href="#contacts">Support</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="userBtnContainer">
+        <button class="userBtn">My Account</button>
+      </div>
+    </header>
+
+    <!-- /*************************************** Main Component ***************************************/ -->
+    <section class="mainContainer">
+      <div class="reservationMain">
+        <div class="reservationOptions">
+          <h1>Sitters, Stays & More — All in One.</h1>
+          <div class="searchBar">
+            <div class="searchable-select">
+              <input
+                type="text"
+                class="searchable-input"
+                placeholder="Everywhere, Anywhere"
+                [(ngModel)]="location"
+                (focus)="showDropdown = true"
+                (input)="searchTerm = location"
+                (blur)="handleBlur()"
+              />
+              <ul class="searchable-dropdown" *ngIf="showDropdown">
+                <li *ngFor="let d of filteredDistricts" [class.selected]="d === location" (mousedown)="location = d; searchTerm = d; showDropdown = false">
+                  {{ d }}
+                </li>
+              </ul>
+            </div>
+
+            <input type="date" [(ngModel)]="startDate" (change)="endDate < startDate && (endDate = startDate)" />
+            <input type="date" [(ngModel)]="endDate" />
+
+            <button (click)="handleSearch()">Search</button>
+          </div>
+
+          <p class="searchError" *ngIf="locationError">{{ locationError }}</p>
+
+          <app-service-selector
+            [services]="services"
+            [selected]="selected"
+            (selectedChange)="handleSetSelected($event)">
+          </app-service-selector>
+        </div>
+
+        <div class="infoTextBox" *ngIf="selected.length > 0; else noSelection">
+          <h3>{{ activeService?.label }}</h3>
+          <p>{{ activeService?.description }}</p>
+
+          <div class="cycle-buttons" *ngIf="selected.length > 1">
+            <button (click)="activeIndex = (activeIndex - 1 + selected.length) % selected.length">
+              <i class="fa fa-chevron-left"></i>
+            </button>
+            <button (click)="activeIndex = (activeIndex + 1) % selected.length">
+              <i class="fa fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <ng-template #noSelection>
+          <div class="infoTextBox">
+            <h3>Trusted Pet Care, Always</h3>
+            <p>
+              We offer safe, loving, and top-rated services tailored for every kind of pet personality.<br>
+              Choose one or more service categories to learn about its details.
+            </p>
+          </div>
+        </ng-template>
+      </div>
+    </section>
+  </div>
+
+  <!-- Our Services -->
+  <section id="our-services" class="section">
+    <h2>Our Services</h2>
+    <div class="serviceGrid">
+      <div class="serviceCard" *ngFor="let service of services">
+        <h3>{{ service.label }}</h3>
+        <p>{{ service.description }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Become a Provider -->
+  <section id="become-provider" class="section solutions">
+    <h2>Become a Provider</h2>
+    <p>
+      Do you love animals and want to make a difference in their lives? Pet-O-Tel makes it easy to turn your passion into a flexible and fulfilling role.
+    </p>
+    <h3>Why Join Us?</h3>
+    <ul>
+      <li><strong>Flexible schedule:</strong> Work as little or as much as you want.</li>
+      <li><strong>Trusted platform:</strong> Built-in communication tools, verified bookings, and user reviews.</li>
+      <li><strong>Community:</strong> Connect with other providers and get tips and updates.</li>
+      <li><strong>Support:</strong> We’re here to help if you run into questions or issues.</li>
+    </ul>
+  </section>
+
+  <!-- Support -->
+  <section id="contacts" class="section">
+    <h2>Support</h2>
+    <div class="serviceGrid">
+      <div class="serviceCard">
+        <h3>Customer Service</h3>
+        <p><strong>Email:</strong> support@petotel.com</p>
+        <p><strong>Phone:</strong> +351 123 456 789</p>
+      </div>
+      <div class="serviceCard">
+        <h3>Partnership Inquiries</h3>
+        <p><strong>Email:</strong> partners@petotel.com</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <h2>About the Project</h2>
+    <div class="developerGrid">
+      <div class="developerCard" *ngFor="let dev of developers">
+        <h3>{{ dev.name }}</h3>
+      </div>
+    </div>
+  </section>
+</div>
